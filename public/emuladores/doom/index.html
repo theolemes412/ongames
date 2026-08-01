@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DOOM</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #000; }
+      #game { width: 100%; height: 100%; }
+      #msg { color: #b9b9b9; font: 14px monospace; padding: 16px; }
+    </style>
+  </head>
+  <body>
+    <div id="msg">Carregando DOOM...</div>
+    <div id="game"></div>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const rom = params.get("rom");
+      if (!rom) {
+        document.getElementById("msg").textContent = "Nenhum arquivo .wad informado (?rom=...)";
+      } else {
+        window.EJS_player = "#game";
+        window.EJS_core = "doom";
+        window.EJS_gameUrl = rom;
+        window.EJS_gameName = params.get("nome") || "DOOM";
+        window.EJS_startOnLoaded = true;
+        window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
+        window.EJS_ready = () => { document.getElementById("msg").remove(); };
+        const s = document.createElement("script");
+        s.src = "https://cdn.emulatorjs.org/stable/data/loader.js";
+        s.onerror = () => { document.getElementById("msg").textContent = "Falha ao carregar o emulador."; };
+        document.body.appendChild(s);
+      }
+    </script>
+  </body>
+</html>
