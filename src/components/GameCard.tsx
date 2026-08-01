@@ -1,7 +1,9 @@
 import type { GameEntry } from "@/data/games";
 import { Link } from "@tanstack/react-router";
 
-const paletas: Record<number, { border: string; chip: string; glow: string }> = {
+type Paleta = { border: string; chip: string; glow: string };
+
+const paletas: Record<number, Paleta> = {
   1: { border: "border-neon", chip: "bg-neon text-background", glow: "text-neon" },
   2: { border: "border-magenta", chip: "bg-magenta text-foreground", glow: "text-magenta" },
   3: { border: "border-acid", chip: "bg-acid text-background", glow: "text-acid" },
@@ -13,8 +15,12 @@ const paletas: Record<number, { border: string; chip: string; glow: string }> = 
   },
 };
 
+function paleta(cor: number): Paleta {
+  return paletas[cor] ?? (paletas[1] as Paleta);
+}
+
 function Thumb({ game }: { game: GameEntry }) {
-  const p = paletas[game.cor];
+  const p = paleta(game.cor);
   return (
     <div className="scanlines crt-panel relative flex h-36 items-center justify-center overflow-hidden border-b-2 border-border">
       <span className={`font-display text-2xl ${p.glow}`}>
@@ -32,7 +38,7 @@ function Thumb({ game }: { game: GameEntry }) {
 }
 
 export function GameCard({ game }: { game: GameEntry }) {
-  const p = paletas[game.cor];
+  const p = paleta(game.cor);
   const disponivel = Boolean(game.entry);
 
   return (
