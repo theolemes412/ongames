@@ -1,0 +1,128 @@
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useRef, useState } from "react";
+import { findGame } from "@/data/games";
+
+export const Route = createFileRoute("/jogar/$gameId")({
+  head: ({ params }) => {
+    const game = findGame(params.gameId);
+    const titulo = game ? `${game.titulo} — OldBrother Arcade` : "Jogo — OldBrother Arcade";
+    const desc = game
+      ? `${game.descricao} Jogue ${game.titulo} direto no navegador.`
+      : "Jogue clássicos retrô direto no navegador.";
+    return {
+      meta: [
+        { title: titulo },
+        { name: "description", content: desc },
+        { property: "og:title", content: titulo },
+        { property: "og:description", content: desc },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+    };
+  },
+  loader: ({ params }) => {
+    const game = findGame(params.gameId);
+    if (!game) throw notFound();
+    return { game };
+  },
+  component: Jogar,
+});
+
+function Jogar() {
+  const { game } = Route.useLoaderData();
+  const [ligado, setLigado] = useState(false);
+  const frameRef = useRef<HTMLIFrameElement>(null);
+
+  const telaCheia = () => frameRef.current?.requestFullscreen?.();
+
+  return (
+    <main className="min-h-screen">
+      <header className="border-b-2 border-border bg-background/95">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+          <Link to="/" className="font-display text-[10px] text-neon">
+            ◀ VOLTAR
+          </Link>
+          <span className="font-terminal text-xl text-muted-foreground">
+            {game.kind === "emulador" ? "EMULADOR" : "CARTUCHO"} / {game.id}
+          </span>
+        </div>
+      </header>
+
+      <div className="mx-auto max-w-6xl px-4 py-8">
+        <h1 className="font-display text-lg text-neon text-neon-glow">{game.titulo}</h1>
+        <p className="font-terminal mt-2 text-xl text-muted-foreground">
+          {game.genero} • {game.ano} — {game.descricao}
+        </p>
+
+        <div className="panel scanlines mt-6 border-neon">
+          <div className="crt-panel relative aspect-video w-full">
+            {game.entry && ligado ? (
+              <iframe
+                ref={frameRef}
+                src={game.entry}
+                title={game.titulo}
+                className="absolute inset-0 h-full w-full border-0 bg-background"
+                allow="fullscreen; gamepad; autoplay"
+              />
+            ) : (
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 p-6 text-center">
+                {game.entry ? (
+                  <>
+                    <span className="font-display blink-caret text-[11px] text-phosphor">
+                      PRESS START
+                    </span>
+                    <button
+                      onClick={() => setLigado(true)}
+                      className="bevel font-display bg-neon px-6 py-4 text-[11px] text-background hover-lift"
+                    >
+                      ▶ LIGAR CONSOLE
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <span className="font-display text-[11px] text-magenta">SLOT VAZIO</span>
+                    <p className="font-terminal max-w-md text-xl text-muted-foreground">
+                      Nenhum arquivo carregado ainda para este {game.kind === "emulador"
+                        ? "emulador"
+                        : "jogo"}.
+                    </p>
+                  </>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {game.entry ? (
+          <div className="mt-4 flex flex-wrap gap-3">
+            <button
+              onClick={telaCheia}
+              className="bevel font-display bg-secondary px-4 py-3 text-[10px] text-acid hover-lift"
+            >
+              ⛶ TELA CHEIA
+            </button>
+            <button
+              onClick={() => {
+                setLigado(false);
+                setTimeout(() => setLigado(true), 60);
+              }}
+              className="bevel font-display bg-secondary px-4 py-3 text-[10px] text-magenta hover-lift"
+            >
+              ⟳ RESET
+            </button>
+          </div>
+        ) : (
+          <div className="panel mt-6 p-5">
+            <h2 className="font-display text-[10px] text-acid">COMO CARREGAR</h2>
+            <pre className="font-terminal mt-3 overflow-x-auto text-lg leading-tight text-muted-foreground">{`1. copie os arquivos para  public/${
+              game.kind === "emulador" ? "emuladores" : "jogos"
+            }/${game.id}/
+2. em src/data/games.ts ajuste:
+   entry: "/${game.kind === "emulador" ? "emuladores" : "jogos"}/${game.id}/index.html"
+3. recarregue esta página e aperte START`}</pre>
+          </div>
+        )}
+      </div>
+    </main>
+  );
+}
