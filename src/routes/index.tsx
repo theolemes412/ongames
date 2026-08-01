@@ -1,24 +1,185 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { games, emuladores } from "@/data/games";
+import { GameCard } from "@/components/GameCard";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "OldBrother Arcade — Jogos retrô dos anos 90 e 2000 no navegador" },
+      {
+        name: "description",
+        content:
+          "Fliperama online estilo anos 90/2000: escolha um card, aperte JOGAR e rode o jogo direto no navegador. Com espaço reservado para emuladores.",
+      },
+      { property: "og:title", content: "OldBrother Arcade — Fliperama retrô no navegador" },
+      {
+        property: "og:description",
+        content: "Cards de jogos clássicos jogáveis na web, com slots para emuladores.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <main className="min-h-screen">
+      <Header />
+      <Hero />
+      <Marquee />
+
+      <section id="jogos" className="mx-auto max-w-6xl px-4 py-14">
+        <SectionTitle numero="01" titulo="BIBLIOTECA DE JOGOS" cor="text-neon" />
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {games.map((g) => (
+            <GameCard key={g.id} game={g} />
+          ))}
+        </div>
+      </section>
+
+      <section id="emuladores" className="mx-auto max-w-6xl px-4 pb-16">
+        <SectionTitle numero="02" titulo="EMULADORES" cor="text-magenta" />
+        <p className="font-terminal mt-3 max-w-2xl text-xl text-muted-foreground">
+          Atalhos prontos para os emuladores. É só soltar os arquivos na pasta do sistema e o
+          cartucho acende.
+        </p>
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {emuladores.map((g) => (
+            <GameCard key={g.id} game={g} />
+          ))}
+        </div>
+      </section>
+
+      <Footer />
+    </main>
+  );
+}
+
+function Header() {
+  return (
+    <header className="sticky top-0 z-20 border-b-2 border-border bg-background/95 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+        <Link to="/" className="font-display text-[13px] text-neon text-neon-glow">
+          OLD<span className="text-magenta text-magenta-glow">BROTHER</span>
+        </Link>
+        <nav className="font-terminal flex gap-5 text-xl">
+          <a href="#jogos" className="hover:text-neon">
+            jogos
+          </a>
+          <a href="#emuladores" className="hover:text-magenta">
+            emuladores
+          </a>
+          <a href="#sobre" className="hover:text-acid">
+            sobre
+          </a>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="scanlines crt-panel border-b-2 border-border">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 md:grid-cols-[1.3fr_1fr] md:items-center">
+        <div>
+          <span className="font-terminal bevel inline-block bg-secondary px-3 py-1 text-lg text-acid">
+            desde 1997 • 56k friendly
+          </span>
+          <h1 className="font-display mt-5 text-2xl leading-[1.6] sm:text-3xl">
+            <span className="gradient-text">FLIPERAMA</span>
+            <br />
+            <span className="text-foreground">NO NAVEGADOR</span>
+          </h1>
+          <p className="font-terminal mt-5 max-w-lg text-2xl leading-tight text-muted-foreground">
+            O irmão mais velho já deixou o console ligado. Escolhe um card, aperta start e joga
+            sem instalar nada.
+            <span className="blink-caret text-neon">_</span>
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a
+              href="#jogos"
+              className="bevel font-display bg-neon px-5 py-4 text-[11px] text-background hover-lift"
+            >
+              ▶ START
+            </a>
+            <a
+              href="#emuladores"
+              className="bevel font-display bg-secondary px-5 py-4 text-[11px] text-magenta hover-lift"
+            >
+              EMULADORES
+            </a>
+          </div>
+        </div>
+
+        <div className="panel float-slow scanlines relative aspect-[4/3] overflow-hidden border-neon">
+          <div className="crt-panel absolute inset-0" />
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
+            <span className="font-display text-[10px] text-phosphor">INSERT COIN</span>
+            <div className="grid grid-cols-8 gap-1">
+              {Array.from({ length: 32 }).map((_, i) => (
+                <span
+                  key={i}
+                  className="block size-3"
+                  style={{
+                    background:
+                      i % 5 === 0
+                        ? "var(--magenta)"
+                        : i % 3 === 0
+                          ? "var(--neon)"
+                          : "var(--surface-2)",
+                  }}
+                />
+              ))}
+            </div>
+            <span className="font-terminal text-xl text-muted-foreground">
+              HIGH SCORE 999999
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Marquee() {
+  const texto = "★ NOVOS CARTUCHOS TODA SEMANA ★ SEM DOWNLOAD ★ SEM INSTALAÇÃO ★ 100% NOSTALGIA ";
+  return (
+    <div className="overflow-hidden border-b-2 border-border bg-magenta py-2">
+      <div className="marquee-track font-display text-[10px] text-foreground">
+        <span className="pr-8">{texto.repeat(3)}</span>
+        <span className="pr-8">{texto.repeat(3)}</span>
+      </div>
     </div>
+  );
+}
+
+function SectionTitle({ numero, titulo, cor }: { numero: string; titulo: string; cor: string }) {
+  return (
+    <div className="flex items-center gap-4">
+      <span className={`font-display text-[11px] ${cor}`}>[{numero}]</span>
+      <h2 className="font-display text-sm">{titulo}</h2>
+      <span className="h-0.5 flex-1 bg-border" />
+    </div>
+  );
+}
+
+function Footer() {
+  return (
+    <footer id="sobre" className="border-t-2 border-border bg-surface">
+      <div className="mx-auto max-w-6xl px-4 py-10">
+        <h2 className="font-display text-[11px] text-acid">SOBRE A CASA</h2>
+        <p className="font-terminal mt-3 max-w-2xl text-xl text-muted-foreground">
+          OldBrother Arcade é um cantinho feito pra quem passou a infância dividindo o controle.
+          Coloque os arquivos dos jogos em <code className="text-neon">public/jogos/</code> e eles
+          aparecem jogáveis aqui na hora.
+        </p>
+        <p className="font-terminal mt-6 text-lg text-muted-foreground">
+          © {new Date().getFullYear()} OldBrother Arcade — melhor visualizado em 800x600
+        </p>
+      </div>
+    </footer>
   );
 }
