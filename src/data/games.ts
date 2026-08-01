@@ -1,3 +1,5 @@
+import doomWad from "@/assets/doom.wad.asset.json";
+
 export type GameKind = "web" | "emulador";
 
 export interface GameEntry {
@@ -30,6 +32,16 @@ export interface GameEntry {
  * o build do emulador em public/emuladores/<id>/index.html
  */
 export const games: GameEntry[] = [
+  {
+    id: "doom-1",
+    titulo: "DOOM",
+    descricao: "O clássico de 1993: escopeta, demônios e corredores labirínticos. Roda direto no navegador.",
+    ano: "1993",
+    genero: "FPS",
+    kind: "web",
+    entry: `/emuladores/doom/index.html?rom=${encodeURIComponent(doomWad.url)}&nome=DOOM`,
+    cor: 5,
+  },
   {
     id: "snake-attack",
     titulo: "Snake Attack",
