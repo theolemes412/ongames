@@ -14,7 +14,45 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      jogos_enviados: {
+        Row: {
+          ano: string
+          cor: number
+          created_at: string
+          descricao: string
+          entry: string
+          genero: string
+          id: string
+          kind: string
+          slug: string
+          titulo: string
+        }
+        Insert: {
+          ano?: string
+          cor?: number
+          created_at?: string
+          descricao?: string
+          entry: string
+          genero?: string
+          id?: string
+          kind?: string
+          slug: string
+          titulo: string
+        }
+        Update: {
+          ano?: string
+          cor?: number
+          created_at?: string
+          descricao?: string
+          entry?: string
+          genero?: string
+          id?: string
+          kind?: string
+          slug?: string
+          titulo?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
