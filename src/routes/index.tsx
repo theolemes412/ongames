@@ -106,9 +106,13 @@ function Header() {
           <a href="#emuladores" className="hover:text-magenta">
             emuladores
           </a>
+          <Link to="/enviar" className="text-phosphor hover:text-neon">
+            enviar
+          </Link>
           <a href="#sobre" className="hover:text-acid">
             sobre
           </a>
+
         </nav>
       </div>
     </header>
