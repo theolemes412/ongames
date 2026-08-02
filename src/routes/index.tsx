@@ -1,6 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { games, emuladores } from "@/data/games";
+import { listarEnviados } from "@/data/enviados";
 import { GameCard } from "@/components/GameCard";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -24,6 +27,11 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const { data: enviados = [], isLoading } = useQuery({
+    queryKey: ["jogos-enviados"],
+    queryFn: listarEnviados,
+  });
+
   return (
     <main className="min-h-screen">
       <Header />
@@ -39,8 +47,33 @@ function Index() {
         </div>
       </section>
 
+      <section id="enviados" className="mx-auto max-w-6xl px-4 pb-16">
+        <SectionTitle numero="02" titulo="ENVIADOS PELA GALERA" cor="text-phosphor" />
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
+          <p className="font-terminal max-w-2xl text-xl text-muted-foreground">
+            Qualquer um pode subir um jogo, ROM ou ISO e ele fica jogável aqui na hora.
+          </p>
+          <Link
+            to="/enviar"
+            className="bevel font-display bg-neon px-4 py-3 text-[10px] text-background hover-lift"
+          >
+            ▲ ENVIAR JOGO
+          </Link>
+        </div>
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {enviados.map((g) => (
+            <GameCard key={g.id} game={g} />
+          ))}
+        </div>
+        {!isLoading && enviados.length === 0 && (
+          <p className="font-terminal mt-6 text-xl text-muted-foreground">
+            Nenhum cartucho enviado ainda. Seja o primeiro!
+          </p>
+        )}
+      </section>
+
       <section id="emuladores" className="mx-auto max-w-6xl px-4 pb-16">
-        <SectionTitle numero="02" titulo="EMULADORES" cor="text-magenta" />
+        <SectionTitle numero="03" titulo="EMULADORES" cor="text-magenta" />
         <p className="font-terminal mt-3 max-w-2xl text-xl text-muted-foreground">
           Atalhos prontos para os emuladores. É só soltar os arquivos na pasta do sistema e o
           cartucho acende.
@@ -51,6 +84,8 @@ function Index() {
           ))}
         </div>
       </section>
+
+
 
       <Footer />
     </main>
@@ -71,9 +106,13 @@ function Header() {
           <a href="#emuladores" className="hover:text-magenta">
             emuladores
           </a>
+          <Link to="/enviar" className="text-phosphor hover:text-neon">
+            enviar
+          </Link>
           <a href="#sobre" className="hover:text-acid">
             sobre
           </a>
+
         </nav>
       </div>
     </header>
