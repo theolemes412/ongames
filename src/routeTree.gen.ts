@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as JogarGameIdRouteImport } from './routes/jogar.$gameId'
+import { Route as ApiPublicJogosSplatRouteImport } from './routes/api/public/jogos/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const JogarGameIdRoute = JogarGameIdRouteImport.update({
   path: '/jogar/$gameId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicJogosSplatRoute = ApiPublicJogosSplatRouteImport.update({
+  id: '/api/public/jogos/$',
+  path: '/api/public/jogos/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/jogar/$gameId': typeof JogarGameIdRoute
+  '/api/public/jogos/$': typeof ApiPublicJogosSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/jogar/$gameId': typeof JogarGameIdRoute
+  '/api/public/jogos/$': typeof ApiPublicJogosSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/jogar/$gameId': typeof JogarGameIdRoute
+  '/api/public/jogos/$': typeof ApiPublicJogosSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/jogar/$gameId'
+  fullPaths: '/' | '/jogar/$gameId' | '/api/public/jogos/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/jogar/$gameId'
-  id: '__root__' | '/' | '/jogar/$gameId'
+  to: '/' | '/jogar/$gameId' | '/api/public/jogos/$'
+  id: '__root__' | '/' | '/jogar/$gameId' | '/api/public/jogos/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   JogarGameIdRoute: typeof JogarGameIdRoute
+  ApiPublicJogosSplatRoute: typeof ApiPublicJogosSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JogarGameIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/jogos/$': {
+      id: '/api/public/jogos/$'
+      path: '/api/public/jogos/$'
+      fullPath: '/api/public/jogos/$'
+      preLoaderRoute: typeof ApiPublicJogosSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   JogarGameIdRoute: JogarGameIdRoute,
+  ApiPublicJogosSplatRoute: ApiPublicJogosSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
