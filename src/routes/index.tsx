@@ -1,6 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { games, emuladores } from "@/data/games";
+import { listarEnviados } from "@/data/enviados";
 import { GameCard } from "@/components/GameCard";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
