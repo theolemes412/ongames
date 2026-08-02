@@ -1,6 +1,8 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import { findGame } from "@/data/games";
+import { buscarEnviado } from "@/data/enviados";
 
 export const Route = createFileRoute("/jogar/$gameId")({
   head: ({ params }) => {
@@ -20,20 +22,38 @@ export const Route = createFileRoute("/jogar/$gameId")({
       ],
     };
   },
-  loader: ({ params }) => {
-    const game = findGame(params.gameId);
-    if (!game) throw notFound();
-    return { game };
-  },
   component: Jogar,
 });
 
 function Jogar() {
-  const { game } = Route.useLoaderData();
+  const { gameId } = Route.useParams();
+  const estatico = findGame(gameId);
   const [ligado, setLigado] = useState(false);
   const frameRef = useRef<HTMLIFrameElement>(null);
 
+  const { data: enviado, isLoading } = useQuery({
+    queryKey: ["jogo-enviado", gameId],
+    queryFn: () => buscarEnviado(gameId),
+    enabled: !estatico,
+  });
+
+  const game = estatico ?? enviado ?? null;
+
   const telaCheia = () => frameRef.current?.requestFullscreen?.();
+
+  if (!game) {
+    return (
+      <main className="flex min-h-screen flex-col items-center justify-center gap-4 px-4 text-center">
+        <span className="font-display text-[11px] text-magenta">
+          {isLoading ? "CARREGANDO..." : "CARTUCHO NÃO ENCONTRADO"}
+        </span>
+        <Link to="/" className="font-terminal text-xl text-neon">
+          ◀ voltar para a biblioteca
+        </Link>
+      </main>
+    );
+  }
+
 
   return (
     <main className="min-h-screen">
