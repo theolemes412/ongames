@@ -77,7 +77,7 @@ function Enviar() {
         const destino = `${slug}/${caminhos[i]}`;
         const { error } = await supabase.storage.from("jogos").upload(destino, arquivos[i]!, {
           upsert: true,
-          contentType: arquivos[i]!.type || undefined,
+          contentType: arquivos[i]!.type || "application/octet-stream",
         });
         if (error) throw error;
         setProgresso(Math.round(((i + 1) / arquivos.length) * 100));

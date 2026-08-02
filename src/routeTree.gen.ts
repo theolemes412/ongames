@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as EnviarRouteImport } from './routes/enviar'
 import { Route as JogarGameIdRouteImport } from './routes/jogar.$gameId'
 import { Route as ApiPublicJogosSplatRouteImport } from './routes/api/public/jogos/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnviarRoute = EnviarRouteImport.update({
+  id: '/enviar',
+  path: '/enviar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JogarGameIdRoute = JogarGameIdRouteImport.update({
@@ -31,30 +37,34 @@ const ApiPublicJogosSplatRoute = ApiPublicJogosSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/enviar': typeof EnviarRoute
   '/jogar/$gameId': typeof JogarGameIdRoute
   '/api/public/jogos/$': typeof ApiPublicJogosSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/enviar': typeof EnviarRoute
   '/jogar/$gameId': typeof JogarGameIdRoute
   '/api/public/jogos/$': typeof ApiPublicJogosSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/enviar': typeof EnviarRoute
   '/jogar/$gameId': typeof JogarGameIdRoute
   '/api/public/jogos/$': typeof ApiPublicJogosSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/jogar/$gameId' | '/api/public/jogos/$'
+  fullPaths: '/' | '/enviar' | '/jogar/$gameId' | '/api/public/jogos/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/jogar/$gameId' | '/api/public/jogos/$'
-  id: '__root__' | '/' | '/jogar/$gameId' | '/api/public/jogos/$'
+  to: '/' | '/enviar' | '/jogar/$gameId' | '/api/public/jogos/$'
+  id: '__root__' | '/' | '/enviar' | '/jogar/$gameId' | '/api/public/jogos/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  EnviarRoute: typeof EnviarRoute
   JogarGameIdRoute: typeof JogarGameIdRoute
   ApiPublicJogosSplatRoute: typeof ApiPublicJogosSplatRoute
 }
@@ -66,6 +76,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/enviar': {
+      id: '/enviar'
+      path: '/enviar'
+      fullPath: '/enviar'
+      preLoaderRoute: typeof EnviarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/jogar/$gameId': {
@@ -87,6 +104,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  EnviarRoute: EnviarRoute,
   JogarGameIdRoute: JogarGameIdRoute,
   ApiPublicJogosSplatRoute: ApiPublicJogosSplatRoute,
 }
