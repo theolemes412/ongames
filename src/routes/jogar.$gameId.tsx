@@ -39,7 +39,26 @@ function Jogar() {
 
   const game = estatico ?? enviado ?? null;
 
+  // Emulador escolhido pelo jogador (quando o cartucho roda via /emuladores/rom)
+  const coreOriginal = (() => {
+    if (!game?.entry) return null;
+    const q = game.entry.split("?")[1];
+    return q ? new URLSearchParams(q).get("core") : null;
+  })();
+  const opcoes = coreOriginal ? opcoesEmulador(coreOriginal) : [];
+  const coreAtual = coreEscolhido ?? coreOriginal;
+
+  const src = (() => {
+    if (!game?.entry) return null;
+    if (!coreAtual || coreAtual === coreOriginal) return game.entry;
+    const [base, q] = game.entry.split("?");
+    const p = new URLSearchParams(q);
+    p.set("core", coreAtual);
+    return `${base}?${p.toString()}`;
+  })();
+
   const telaCheia = () => frameRef.current?.requestFullscreen?.();
+
 
   if (!game) {
     return (
