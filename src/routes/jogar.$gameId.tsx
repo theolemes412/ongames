@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import { findGame } from "@/data/games";
-import { buscarEnviado } from "@/data/enviados";
+import { buscarEnviado, opcoesEmulador } from "@/data/enviados";
 
 export const Route = createFileRoute("/jogar/$gameId")({
   head: ({ params }) => {
@@ -29,6 +29,7 @@ function Jogar() {
   const { gameId } = Route.useParams();
   const estatico = findGame(gameId);
   const [ligado, setLigado] = useState(false);
+  const [coreEscolhido, setCoreEscolhido] = useState<string | null>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
 
   const { data: enviado, isLoading } = useQuery({
@@ -39,7 +40,26 @@ function Jogar() {
 
   const game = estatico ?? enviado ?? null;
 
+  // Emulador escolhido pelo jogador (quando o cartucho roda via /emuladores/rom)
+  const coreOriginal = (() => {
+    if (!game?.entry) return null;
+    const q = game.entry.split("?")[1];
+    return q ? new URLSearchParams(q).get("core") : null;
+  })();
+  const opcoes = coreOriginal ? opcoesEmulador(coreOriginal) : [];
+  const coreAtual = coreEscolhido ?? coreOriginal;
+
+  const src = (() => {
+    if (!game?.entry) return null;
+    if (!coreAtual || coreAtual === coreOriginal) return game.entry;
+    const [base, q] = game.entry.split("?");
+    const p = new URLSearchParams(q);
+    p.set("core", coreAtual);
+    return `${base}?${p.toString()}`;
+  })();
+
   const telaCheia = () => frameRef.current?.requestFullscreen?.();
+
 
   if (!game) {
     return (
@@ -79,7 +99,8 @@ function Jogar() {
             {game.entry && ligado ? (
               <iframe
                 ref={frameRef}
-                src={game.entry}
+                key={coreAtual ?? "padrao"}
+                src={src ?? undefined}
                 title={game.titulo}
                 className="absolute inset-0 h-full w-full border-0 bg-background"
                 allow="fullscreen; gamepad; autoplay"
@@ -130,6 +151,26 @@ function Jogar() {
             >
               ⟳ RESET
             </button>
+            {opcoes.length > 0 ? (
+              <label className="bevel flex items-center gap-3 bg-secondary px-4 py-2">
+                <span className="font-display text-[9px] text-phosphor">EMULADOR</span>
+                <select
+                  value={coreAtual ?? ""}
+                  onChange={(e) => {
+                    setCoreEscolhido(e.target.value);
+                    setLigado(false);
+                    setTimeout(() => setLigado(true), 60);
+                  }}
+                  className="font-terminal bg-background px-2 py-1 text-xl text-neon outline-none"
+                >
+                  {opcoes.map((o) => (
+                    <option key={o.core} value={o.core}>
+                      {o.nome}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : null}
           </div>
         ) : (
           <div className="panel mt-6 p-5">
