@@ -1,4 +1,5 @@
 import doomWad from "@/assets/doom.wad.asset.json";
+import marioKartRom from "@/assets/mario-kart-64.z64.asset.json";
 
 export type GameKind = "web" | "emulador";
 
@@ -32,6 +33,16 @@ export interface GameEntry {
  * o build do emulador em public/emuladores/<id>/index.html
  */
 export const games: GameEntry[] = [
+  {
+    id: "mario-kart-64",
+    titulo: "Mario Kart 64",
+    descricao: "Corridas de kart com Mario e sua turma nas pistas clássicas do Nintendo 64.",
+    ano: "1997",
+    genero: "Corrida",
+    kind: "emulador",
+    entry: `/emuladores/rom/index.html?core=n64&rom=${encodeURIComponent(marioKartRom.url)}&nome=Mario%20Kart%2064`,
+    cor: 2,
+  },
   {
     id: "doom-1",
     titulo: "DOOM",
