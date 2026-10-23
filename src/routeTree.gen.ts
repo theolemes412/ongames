@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ComunidadeRouteImport } from './routes/comunidade'
 import { Route as EnviarRouteImport } from './routes/enviar'
 import { Route as JogarGameIdRouteImport } from './routes/jogar.$gameId'
 import { Route as ApiPublicJogosSplatRouteImport } from './routes/api/public/jogos/$'
@@ -17,6 +18,11 @@ import { Route as ApiPublicJogosSplatRouteImport } from './routes/api/public/jog
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComunidadeRoute = ComunidadeRouteImport.update({
+  id: '/comunidade',
+  path: '/comunidade',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EnviarRoute = EnviarRouteImport.update({
@@ -37,12 +43,14 @@ const ApiPublicJogosSplatRoute = ApiPublicJogosSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/comunidade': typeof ComunidadeRoute
   '/enviar': typeof EnviarRoute
   '/jogar/$gameId': typeof JogarGameIdRoute
   '/api/public/jogos/$': typeof ApiPublicJogosSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/comunidade': typeof ComunidadeRoute
   '/enviar': typeof EnviarRoute
   '/jogar/$gameId': typeof JogarGameIdRoute
   '/api/public/jogos/$': typeof ApiPublicJogosSplatRoute
@@ -50,20 +58,29 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/comunidade': typeof ComunidadeRoute
   '/enviar': typeof EnviarRoute
   '/jogar/$gameId': typeof JogarGameIdRoute
   '/api/public/jogos/$': typeof ApiPublicJogosSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/enviar' | '/jogar/$gameId' | '/api/public/jogos/$'
+  fullPaths:
+    '/' | '/comunidade' | '/enviar' | '/jogar/$gameId' | '/api/public/jogos/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/enviar' | '/jogar/$gameId' | '/api/public/jogos/$'
-  id: '__root__' | '/' | '/enviar' | '/jogar/$gameId' | '/api/public/jogos/$'
+  to: '/' | '/comunidade' | '/enviar' | '/jogar/$gameId' | '/api/public/jogos/$'
+  id:
+    | '__root__'
+    | '/'
+    | '/comunidade'
+    | '/enviar'
+    | '/jogar/$gameId'
+    | '/api/public/jogos/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ComunidadeRoute: typeof ComunidadeRoute
   EnviarRoute: typeof EnviarRoute
   JogarGameIdRoute: typeof JogarGameIdRoute
   ApiPublicJogosSplatRoute: typeof ApiPublicJogosSplatRoute
@@ -76,6 +93,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/comunidade': {
+      id: '/comunidade'
+      path: '/comunidade'
+      fullPath: '/comunidade'
+      preLoaderRoute: typeof ComunidadeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/enviar': {
@@ -104,6 +128,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ComunidadeRoute: ComunidadeRoute,
   EnviarRoute: EnviarRoute,
   JogarGameIdRoute: JogarGameIdRoute,
   ApiPublicJogosSplatRoute: ApiPublicJogosSplatRoute,

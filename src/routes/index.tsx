@@ -41,7 +41,7 @@ function Index() {
       <section id="jogos" className="mx-auto max-w-6xl px-4 py-14">
         <SectionTitle numero="01" titulo="BIBLIOTECA DE JOGOS" cor="text-neon" />
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {games.map((g) => (
+          {[...enviados.slice(0, 6), ...games].map((g) => (
             <GameCard key={g.id} game={g} />
           ))}
         </div>
@@ -106,6 +106,9 @@ function Header() {
           <a href="#emuladores" className="hover:text-magenta">
             emuladores
           </a>
+          <Link to="/comunidade" className="hover:text-phosphor">
+            comunidade
+          </Link>
           <Link to="/enviar" className="text-phosphor hover:text-neon">
             enviar
           </Link>
