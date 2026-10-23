@@ -27,7 +27,48 @@
         window.EJS_gameName = params.get("nome") || "Jogo";
         window.EJS_startOnLoaded = true;
         window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
+        const pc = params.get("controles") === "pc";
+        if (pc) {
+          // N64: 0=A 1=B 12=Z 11=R 3=START 16..19=analógico 20..23=C
+          window.EJS_defaultControls = {
+            0: {
+              0: { value: "w" },        // A = acelerar
+              1: { value: "s" },        // B = frear / ré
+              12: { value: "space" },   // Z = usar item/especial
+              11: { value: "shift" },   // R = pular / drift
+              10: { value: "q" },       // L
+              3: { value: "enter" },    // START
+              17: { value: "a" },       // esquerda
+              16: { value: "d" },       // direita
+              19: { value: "up arrow" },
+              18: { value: "down arrow" },
+              23: { value: "i" }, 22: { value: "k" }, 21: { value: "j" }, 20: { value: "l" },
+            },
+            1: {}, 2: {}, 3: {},
+          };
+        }
         window.EJS_ready = () => { msg.remove(); };
+        if (pc) {
+          // Mouse: clique esquerdo = drift (R), direito = trocar câmera (C-cima),
+          // mover o mouse para os lados também vira o kart.
+          const sim = (i, v) => window.EJS_emulator?.gameManager?.simulateInput(0, i, v);
+          const game = document.getElementById("game");
+          game.addEventListener("mousedown", (e) => {
+            if (document.pointerLockElement !== game) game.requestPointerLock?.();
+            sim(e.button === 2 ? 23 : 11, 1);
+          });
+          game.addEventListener("mouseup", (e) => sim(e.button === 2 ? 23 : 11, 0));
+          game.addEventListener("contextmenu", (e) => e.preventDefault());
+          let t;
+          document.addEventListener("mousemove", (e) => {
+            if (document.pointerLockElement !== game) return;
+            const dx = Math.max(-1, Math.min(1, e.movementX / 25));
+            sim(16, dx > 0 ? Math.round(dx * 0x7fff) : 0);
+            sim(17, dx < 0 ? Math.round(-dx * 0x7fff) : 0);
+            clearTimeout(t);
+            t = setTimeout(() => { sim(16, 0); sim(17, 0); }, 80);
+          });
+        }
         const s = document.createElement("script");
         s.src = "https://cdn.emulatorjs.org/stable/data/loader.js";
         s.onerror = () => { msg.textContent = "Falha ao carregar o emulador."; };

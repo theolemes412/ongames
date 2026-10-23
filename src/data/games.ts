@@ -40,7 +40,7 @@ export const games: GameEntry[] = [
     ano: "1997",
     genero: "Corrida",
     kind: "emulador",
-    entry: `/emuladores/rom/index.html?core=n64&rom=${encodeURIComponent(marioKartRom.url)}&nome=Mario%20Kart%2064`,
+    entry: `/emuladores/rom/index.html?core=n64&rom=${encodeURIComponent(marioKartRom.url)}&nome=Mario%20Kart%2064&controles=pc`,
     cor: 2,
   },
   {
