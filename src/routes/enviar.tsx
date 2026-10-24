@@ -65,6 +65,12 @@ function Enviar() {
       const idx = caminhos.findIndex((c) => c.toLowerCase().endsWith("index.html"));
       if (idx === -1) return setErro("A pasta precisa ter um arquivo index.html.");
       entradaRelativa = caminhos[idx]!;
+    } else if (ehDos) {
+      if (arquivos.length !== 1) return setErro("Envie um único arquivo .exe do jogo de DOS.");
+      if (!caminhos[0]!.toLowerCase().endsWith(".exe")) {
+        return setErro("O arquivo precisa ser um .exe de jogo de DOS (PC antigo).");
+      }
+      entradaRelativa = "jogo.zip";
     } else {
       if (arquivos.length !== 1) return setErro("Para emulador, envie um único arquivo de ROM/ISO.");
       entradaRelativa = caminhos[0]!;
