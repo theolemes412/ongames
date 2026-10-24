@@ -1,5 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useRef, useState } from "react";
+import JSZip from "jszip";
 import { supabase } from "@/integrations/supabase/client";
 import { sistemas, gerarSlug } from "@/data/enviados";
 
@@ -40,6 +41,7 @@ function Enviar() {
   const [erro, setErro] = useState<string | null>(null);
 
   const ehWeb = sistema === "web";
+  const ehDos = sistema === "dos";
   const core = sistemas.find((s) => s.id === sistema)?.core ?? null;
 
   const escolher = (lista: FileList | null) => {
@@ -63,6 +65,12 @@ function Enviar() {
       const idx = caminhos.findIndex((c) => c.toLowerCase().endsWith("index.html"));
       if (idx === -1) return setErro("A pasta precisa ter um arquivo index.html.");
       entradaRelativa = caminhos[idx]!;
+    } else if (ehDos) {
+      if (arquivos.length !== 1) return setErro("Envie um único arquivo .exe do jogo de DOS.");
+      if (!caminhos[0]!.toLowerCase().endsWith(".exe")) {
+        return setErro("O arquivo precisa ser um .exe de jogo de DOS (PC antigo).");
+      }
+      entradaRelativa = "jogo.zip";
     } else {
       if (arquivos.length !== 1) return setErro("Para emulador, envie um único arquivo de ROM/ISO.");
       entradaRelativa = caminhos[0]!;
@@ -73,13 +81,29 @@ function Enviar() {
     setProgresso(0);
 
     try {
-      for (let i = 0; i < arquivos.length; i++) {
-        const destino = `${slug}/${caminhos[i]}`;
-        const { error } = await supabase.storage.from("jogos").upload(destino, arquivos[i]!, {
-          contentType: arquivos[i]!.type || "application/octet-stream",
-        });
+      if (ehDos) {
+        // O emulador de DOS roda a pasta do jogo em zip: compactamos o .exe aqui mesmo.
+        const exe = arquivos[0]!;
+        const zip = new JSZip();
+        zip.file(exe.name.replace(/[^\w.\- ()]/g, "_"), exe);
+        const blob = await zip.generateAsync(
+          { type: "blob", compression: "DEFLATE" },
+          (meta) => setProgresso(Math.round(meta.percent * 0.5)),
+        );
+        const { error } = await supabase.storage
+          .from("jogos")
+          .upload(`${slug}/jogo.zip`, blob, { contentType: "application/zip" });
         if (error) throw error;
-        setProgresso(Math.round(((i + 1) / arquivos.length) * 100));
+        setProgresso(100);
+      } else {
+        for (let i = 0; i < arquivos.length; i++) {
+          const destino = `${slug}/${caminhos[i]}`;
+          const { error } = await supabase.storage.from("jogos").upload(destino, arquivos[i]!, {
+            contentType: arquivos[i]!.type || "application/octet-stream",
+          });
+          if (error) throw error;
+          setProgresso(Math.round(((i + 1) / arquivos.length) * 100));
+        }
       }
 
       const base = `/api/public/jogos/${slug}/${entradaRelativa
@@ -189,7 +213,9 @@ function Enviar() {
             </select>
           </Campo>
 
-          <Campo label={ehWeb ? "PASTA DO JOGO" : "ARQUIVO DA ROM / ISO"}>
+          <Campo
+            label={ehWeb ? "PASTA DO JOGO" : ehDos ? "ARQUIVO .EXE (JOGO DE DOS)" : "ARQUIVO DA ROM / ISO"}
+          >
             {ehWeb ? (
               <div className="flex flex-wrap gap-3">
                 <input
@@ -227,6 +253,7 @@ function Enviar() {
             ) : (
               <input
                 type="file"
+                accept={ehDos ? ".exe" : undefined}
                 onChange={(e) => escolher(e.target.files)}
                 className="font-terminal w-full bg-secondary px-3 py-2 text-lg"
               />
