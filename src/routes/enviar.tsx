@@ -1,5 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useRef, useState } from "react";
+import JSZip from "jszip";
 import { supabase } from "@/integrations/supabase/client";
 import { sistemas, gerarSlug } from "@/data/enviados";
 
@@ -40,6 +41,7 @@ function Enviar() {
   const [erro, setErro] = useState<string | null>(null);
 
   const ehWeb = sistema === "web";
+  const ehDos = sistema === "dos";
   const core = sistemas.find((s) => s.id === sistema)?.core ?? null;
 
   const escolher = (lista: FileList | null) => {
