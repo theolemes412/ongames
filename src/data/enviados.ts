@@ -102,6 +102,12 @@ export const sistemas: Sistema[] = [
     core: "prboom",
     emuladores: [{ core: "prboom", nome: "PrBoom (padrão)" }],
   },
+  {
+    id: "dos",
+    nome: "PC antigo / DOS (.exe)",
+    core: "dos",
+    emuladores: [{ core: "dos", nome: "DOSBox Pure (padrão)" }],
+  },
 ];
 
 /** Lista de emuladores compatíveis com um core já salvo no cartucho. */
