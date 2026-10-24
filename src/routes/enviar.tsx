@@ -81,13 +81,29 @@ function Enviar() {
     setProgresso(0);
 
     try {
-      for (let i = 0; i < arquivos.length; i++) {
-        const destino = `${slug}/${caminhos[i]}`;
-        const { error } = await supabase.storage.from("jogos").upload(destino, arquivos[i]!, {
-          contentType: arquivos[i]!.type || "application/octet-stream",
-        });
+      if (ehDos) {
+        // O emulador de DOS roda a pasta do jogo em zip: compactamos o .exe aqui mesmo.
+        const exe = arquivos[0]!;
+        const zip = new JSZip();
+        zip.file(exe.name.replace(/[^\w.\- ()]/g, "_"), exe);
+        const blob = await zip.generateAsync(
+          { type: "blob", compression: "DEFLATE" },
+          (meta) => setProgresso(Math.round(meta.percent * 0.5)),
+        );
+        const { error } = await supabase.storage
+          .from("jogos")
+          .upload(`${slug}/jogo.zip`, blob, { contentType: "application/zip" });
         if (error) throw error;
-        setProgresso(Math.round(((i + 1) / arquivos.length) * 100));
+        setProgresso(100);
+      } else {
+        for (let i = 0; i < arquivos.length; i++) {
+          const destino = `${slug}/${caminhos[i]}`;
+          const { error } = await supabase.storage.from("jogos").upload(destino, arquivos[i]!, {
+            contentType: arquivos[i]!.type || "application/octet-stream",
+          });
+          if (error) throw error;
+          setProgresso(Math.round(((i + 1) / arquivos.length) * 100));
+        }
       }
 
       const base = `/api/public/jogos/${slug}/${entradaRelativa
