@@ -128,7 +128,7 @@ function Hero() {
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 md:grid-cols-[1.3fr_1fr] md:items-center">
         <div>
           <span className="font-terminal bevel inline-block bg-secondary px-3 py-1 text-lg text-acid">
-            desde 1997 • 56k friendly
+            Classic Games • friendly
           </span>
           <h1 className="font-display mt-5 text-2xl leading-[1.6] sm:text-3xl">
             <span className="gradient-text">FLIPERAMA</span>
@@ -136,8 +136,7 @@ function Hero() {
             <span className="text-foreground">NO NAVEGADOR</span>
           </h1>
           <p className="font-terminal mt-5 max-w-lg text-2xl leading-tight text-muted-foreground">
-            O irmão mais velho já deixou o console ligado. Escolhe um card, aperta start e joga
-            sem instalar nada.
+            O console está ligado. Escolha um card, aperte start e jogue sem instalar nada.
             <span className="blink-caret text-neon">_</span>
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
