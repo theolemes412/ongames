@@ -213,7 +213,9 @@ function Enviar() {
             </select>
           </Campo>
 
-          <Campo label={ehWeb ? "PASTA DO JOGO" : "ARQUIVO DA ROM / ISO"}>
+          <Campo
+            label={ehWeb ? "PASTA DO JOGO" : ehDos ? "ARQUIVO .EXE (JOGO DE DOS)" : "ARQUIVO DA ROM / ISO"}
+          >
             {ehWeb ? (
               <div className="flex flex-wrap gap-3">
                 <input
@@ -251,6 +253,7 @@ function Enviar() {
             ) : (
               <input
                 type="file"
+                accept={ehDos ? ".exe" : undefined}
                 onChange={(e) => escolher(e.target.files)}
                 className="font-terminal w-full bg-secondary px-3 py-2 text-lg"
               />
