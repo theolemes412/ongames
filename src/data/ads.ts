@@ -1,0 +1,11 @@
+// Configuração dos anúncios do site (Google AdSense).
+// Quando a conta do AdSense estiver aprovada, preencha os valores abaixo:
+// - ADSENSE_CLIENT: o ID de editor, ex.: "ca-pub-1234567890123456"
+// - ADSENSE_SLOT_LATERAL / ADSENSE_SLOT_CANTO: o data-ad-slot de cada bloco de anúncio.
+// Enquanto estiverem vazios, o site mostra um espaço reservado retrô no lugar.
+
+export const ADSENSE_CLIENT = "";
+export const ADSENSE_SLOT_LATERAL = "";
+export const ADSENSE_SLOT_CANTO = "";
+
+export const anunciosAtivos = Boolean(ADSENSE_CLIENT);
