@@ -3,6 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 import { games, emuladores } from "@/data/games";
 import { listarEnviados } from "@/data/enviados";
 import { GameCard } from "@/components/GameCard";
+import { AdBanner } from "@/components/AdBanner";
+import { ADSENSE_SLOT_LATERAL, ADSENSE_SLOT_CANTO } from "@/data/ads";
 
 
 export const Route = createFileRoute("/")({
