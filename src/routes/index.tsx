@@ -3,6 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 import { games, emuladores } from "@/data/games";
 import { listarEnviados } from "@/data/enviados";
 import { GameCard } from "@/components/GameCard";
+import { AdBanner } from "@/components/AdBanner";
+import { ADSENSE_SLOT_LATERAL, ADSENSE_SLOT_CANTO } from "@/data/ads";
 
 
 export const Route = createFileRoute("/")({
@@ -38,7 +40,9 @@ function Index() {
       <Hero />
       <Marquee />
 
-      <section id="jogos" className="mx-auto max-w-6xl px-4 py-14">
+      <div className="mx-auto max-w-6xl lg:flex lg:gap-8">
+        <div className="min-w-0 flex-1">
+      <section id="jogos" className="px-4 py-14">
         <SectionTitle numero="01" titulo="BIBLIOTECA DE JOGOS" cor="text-neon" />
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {[...enviados.slice(0, 6), ...games].map((g) => (
@@ -47,7 +51,7 @@ function Index() {
         </div>
       </section>
 
-      <section id="enviados" className="mx-auto max-w-6xl px-4 pb-16">
+      <section id="enviados" className="px-4 pb-16">
         <SectionTitle numero="02" titulo="ENVIADOS PELA GALERA" cor="text-phosphor" />
         <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
           <p className="font-terminal max-w-2xl text-xl text-muted-foreground">
@@ -72,7 +76,7 @@ function Index() {
         )}
       </section>
 
-      <section id="emuladores" className="mx-auto max-w-6xl px-4 pb-16">
+      <section id="emuladores" className="px-4 pb-16">
         <SectionTitle numero="03" titulo="EMULADORES" cor="text-magenta" />
         <p className="font-terminal mt-3 max-w-2xl text-xl text-muted-foreground">
           Atalhos prontos para os emuladores. É só soltar os arquivos na pasta do sistema e o
@@ -84,8 +88,24 @@ function Index() {
           ))}
         </div>
       </section>
+        </div>
 
+        <aside className="hidden w-60 shrink-0 px-4 py-14 lg:block">
+          <div className="sticky top-20 flex flex-col gap-6">
+            <AdBanner slot={ADSENSE_SLOT_LATERAL} rotulo="PUBLICIDADE" className="min-h-64" />
+            <div className="panel p-4">
+              <span className="font-display text-[9px] text-acid">DICA DO IRMÃO MAIS VELHO</span>
+              <p className="font-terminal mt-2 text-lg leading-tight text-muted-foreground">
+                Salve o site nos favoritos e volte sempre: cartucho novo toda semana.
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
 
+      <div className="fixed bottom-3 right-3 z-30 w-56 sm:w-64">
+        <AdBanner slot={ADSENSE_SLOT_CANTO} rotulo="PUBLICIDADE" className="min-h-40" />
+      </div>
 
       <Footer />
     </main>
