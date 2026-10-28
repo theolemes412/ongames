@@ -76,7 +76,7 @@ function Index() {
         )}
       </section>
 
-      <section id="emuladores" className="mx-auto max-w-6xl px-4 pb-16">
+      <section id="emuladores" className="px-4 pb-16">
         <SectionTitle numero="03" titulo="EMULADORES" cor="text-magenta" />
         <p className="font-terminal mt-3 max-w-2xl text-xl text-muted-foreground">
           Atalhos prontos para os emuladores. É só soltar os arquivos na pasta do sistema e o
