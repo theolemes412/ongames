@@ -27,11 +27,36 @@
         window.EJS_gameName = params.get("nome") || "Jogo";
         window.EJS_startOnLoaded = true;
         window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
-        const pc = params.get("controles") === "pc";
+
+        // Controles de PC no estilo Minecraft, ligados por padrão.
+        // Use ?controles=off na URL para voltar aos controles originais.
+        // Botões do controle virtual do EmulatorJS:
+        // 0=B 1=Y 2=SELECT 3=START 4..7=direcional 8=A 9=X 10=L 11=R
+        // 12=L2 13=R2 16..19=analógico esquerdo 20..23=analógico direito
+        const pc = params.get("controles") !== "off" && core !== "dos";
         if (pc) {
-          // N64: 0=A 1=B 12=Z 11=R 3=START 16..19=analógico 20..23=C
-          window.EJS_defaultControls = {
-            0: {
+          const base = {
+            3: { value: "enter" },   // START
+            2: { value: "tab" },     // SELECT
+            8: { value: "space" },   // A = pular / usar / confirmar
+            0: { value: "shift" },   // B = correr / voltar
+            10: { value: "q" },      // L
+            11: { value: "e" },      // R
+          };
+          const wasd = {
+            4: { value: "w", value2: "up arrow" },
+            5: { value: "s", value2: "down arrow" },
+            6: { value: "a", value2: "left arrow" },
+            7: { value: "d", value2: "right arrow" },
+          };
+          const analogico = {
+            19: { value: "w" }, 18: { value: "s" },
+            17: { value: "a" }, 16: { value: "d" },
+          };
+          let mapa;
+          if (core === "n64") {
+            // N64: 0=A 1=B 12=Z 11=R 3=START 16..19=analógico 20..23=C
+            mapa = {
               0: { value: "w" },        // A = acelerar
               1: { value: "s" },        // B = frear / ré
               12: { value: "space" },   // Z = usar item/especial
@@ -43,12 +68,17 @@
               19: { value: "up arrow" },
               18: { value: "down arrow" },
               23: { value: "i" }, 22: { value: "k" }, 21: { value: "j" }, 20: { value: "l" },
-            },
-            1: {}, 2: {}, 3: {},
-          };
+            };
+          } else if (core === "psx" || core === "psp") {
+            // WASD no direcional e também no analógico
+            mapa = { ...base, ...wasd, ...analogico };
+          } else {
+            mapa = { ...base, ...wasd };
+          }
+          window.EJS_defaultControls = { 0: mapa, 1: {}, 2: {}, 3: {} };
         }
         window.EJS_ready = () => { msg.remove(); };
-        if (pc) {
+        if (pc && core === "n64") {
           // Mouse: clique esquerdo = drift (R), direito = trocar câmera (C-cima),
           // mover o mouse para os lados também vira o kart.
           const sim = (i, v) => window.EJS_emulator?.gameManager?.simulateInput(0, i, v);
