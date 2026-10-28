@@ -40,7 +40,9 @@ function Index() {
       <Hero />
       <Marquee />
 
-      <section id="jogos" className="mx-auto max-w-6xl px-4 py-14">
+      <div className="mx-auto max-w-6xl lg:flex lg:gap-8">
+        <div className="min-w-0 flex-1">
+      <section id="jogos" className="px-4 py-14">
         <SectionTitle numero="01" titulo="BIBLIOTECA DE JOGOS" cor="text-neon" />
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {[...enviados.slice(0, 6), ...games].map((g) => (
@@ -49,7 +51,7 @@ function Index() {
         </div>
       </section>
 
-      <section id="enviados" className="mx-auto max-w-6xl px-4 pb-16">
+      <section id="enviados" className="px-4 pb-16">
         <SectionTitle numero="02" titulo="ENVIADOS PELA GALERA" cor="text-phosphor" />
         <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
           <p className="font-terminal max-w-2xl text-xl text-muted-foreground">
