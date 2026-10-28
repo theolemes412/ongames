@@ -88,8 +88,24 @@ function Index() {
           ))}
         </div>
       </section>
+        </div>
 
+        <aside className="hidden w-60 shrink-0 px-4 py-14 lg:block">
+          <div className="sticky top-20 flex flex-col gap-6">
+            <AdBanner slot={ADSENSE_SLOT_LATERAL} rotulo="PUBLICIDADE" className="min-h-64" />
+            <div className="panel p-4">
+              <span className="font-display text-[9px] text-acid">DICA DO IRMÃO MAIS VELHO</span>
+              <p className="font-terminal mt-2 text-lg leading-tight text-muted-foreground">
+                Salve o site nos favoritos e volte sempre: cartucho novo toda semana.
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
 
+      <div className="fixed bottom-3 right-3 z-30 w-56 sm:w-64">
+        <AdBanner slot={ADSENSE_SLOT_CANTO} rotulo="PUBLICIDADE" className="min-h-40" />
+      </div>
 
       <Footer />
     </main>
