@@ -18,7 +18,7 @@ function garantirScriptAdSense() {
   if (document.querySelector("script[data-adsense]")) return;
   const script = document.createElement("script");
   script.async = true;
-  script.dataset.adsense = "1";
+  script.dataset["adsense"] = "1";
   script.crossOrigin = "anonymous";
   script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`;
   document.head.appendChild(script);
