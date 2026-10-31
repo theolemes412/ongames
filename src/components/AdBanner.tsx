@@ -15,7 +15,7 @@ type AdBannerProps = {
 };
 
 function garantirScriptAdSense() {
-  if (document.querySelector("script[data-adsense]")) return;
+  if (document.querySelector('script[src*="adsbygoogle.js"]')) return;
   const script = document.createElement("script");
   script.async = true;
   script.dataset["adsense"] = "1";
@@ -25,17 +25,19 @@ function garantirScriptAdSense() {
 }
 
 export function AdBanner({ slot, className = "", rotulo = "PUBLICIDADE" }: AdBannerProps) {
+  const pronto = anunciosAtivos && slot.length > 0;
+
   useEffect(() => {
-    if (!anunciosAtivos) return;
+    if (!pronto) return;
     garantirScriptAdSense();
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});
     } catch {
       // AdSense ainda carregando; o bloco aparece na próxima renderização.
     }
-  }, []);
+  }, [pronto]);
 
-  if (!anunciosAtivos) {
+  if (!pronto) {
     return (
       <div
         className={`panel flex flex-col items-center justify-center gap-2 border-dashed p-4 text-center ${className}`}
