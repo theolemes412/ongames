@@ -79,14 +79,16 @@ function Index() {
       <section id="emuladores" className="px-4 pb-16">
         <SectionTitle numero="03" titulo="EMULADORES" cor="text-magenta" />
         <p className="font-terminal mt-3 max-w-2xl text-xl text-muted-foreground">
-          Atalhos prontos para os emuladores. É só soltar os arquivos na pasta do sistema e o
-          cartucho acende.
+          Os emuladores já estão embutidos no site: envie uma ROM ou ISO na página de envio e o
+          jogo roda direto no navegador, sem instalar nada.
         </p>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {emuladores.map((g) => (
-            <GameCard key={g.id} game={g} />
-          ))}
-        </div>
+        {emuladores.length > 0 && (
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {emuladores.map((g) => (
+              <GameCard key={g.id} game={g} />
+            ))}
+          </div>
+        )}
       </section>
         </div>
 
