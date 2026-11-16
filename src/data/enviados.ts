@@ -47,11 +47,13 @@ export const sistemas: Sistema[] = [
   { id: "gb", nome: "Game Boy / Color", core: "gb", emuladores: [{ core: "gb", nome: "Gambatte (padrão)" }] },
   {
     id: "gba",
-    nome: "Game Boy Advance",
+    nome: "Game Boy Advance (.gba)",
     core: "gba",
     emuladores: [
-      { core: "gba", nome: "mGBA (padrão)" },
-      { core: "vba_next", nome: "VBA Next" },
+      { core: "gba", nome: "mGBA — PC, o mais preciso (padrão)" },
+      { core: "vbam", nome: "VBA-M — PC, clássico VisualBoyAdvance" },
+      { core: "gpsp", nome: "gpSP — celular, leve e rápido" },
+      { core: "vba_next", nome: "VBA Next — celular/PC fraco" },
     ],
   },
   {
