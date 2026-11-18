@@ -1,4 +1,5 @@
 import doomWad from "@/assets/doom.wad.asset.json";
+import asteroidsRom from "@/assets/asteroids.a26.asset.json";
 import marioKartRom from "@/assets/mario-kart-64.z64.asset.json";
 
 export type GameKind = "web" | "emulador";
@@ -33,6 +34,16 @@ export interface GameEntry {
  * o build do emulador em public/emuladores/<id>/index.html
  */
 export const games: GameEntry[] = [
+  {
+    id: "asteroids",
+    titulo: "Asteroids",
+    descricao: "Pilote a navinha e destrua asteroides no clássico do Atari 2600.",
+    ano: "1981",
+    genero: "Arcade",
+    kind: "emulador",
+    entry: `/emuladores/rom/index.html?core=atari2600&rom=${encodeURIComponent(asteroidsRom.url)}&nome=Asteroids`,
+    cor: 3,
+  },
   {
     id: "mario-kart-64",
     titulo: "Mario Kart 64",
