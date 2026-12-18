@@ -82,18 +82,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Fliperama retrô jogável direto no navegador." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      // Verificação da conta do Google AdSense
-      { name: "google-adsense-account", content: "ca-pub-1683424350252443" },
-    ],
-    // Script do Google AdSense: precisa estar no <head> de todas as páginas
-    // para o Google verificar a propriedade do site.
-    scripts: [
-      {
-        src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1683424350252443",
-        async: true,
-        crossOrigin: "anonymous",
-        "data-adsense": "1",
-      },
     ],
     links: [
       {
