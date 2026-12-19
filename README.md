@@ -1,12 +1,12 @@
 # Ongames
 
 ## Para jogar online, acesse:
-https://ongames.lovable.app
+**->Live app**: https://ongames.lovable.app
+
+
+
 
 This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://ongames.lovable.app
-
 ## Build with Lovable
 
 Continue developing this project in the [Lovable editor](https://lovable.dev/projects/8cb5f900-aa61-4223-b681-b33e87b3fc28).
