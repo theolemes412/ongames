@@ -24,3 +24,6 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Para jogar online, acesse:
+ongames.lovable.app
