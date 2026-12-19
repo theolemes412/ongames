@@ -1,6 +1,7 @@
 # Ongames
 
-faça um site moderno e estilo oldbrother, irmão mais velo dos anos 90/2000, é um site de jogos com vários card que exibem os jogos, vou enviar os arquivos dos jogos e você faz com que a pessoa consiga jogar na web o jogo que ela escolher, adicione atalhos para arquivos de emuladores que eu vou colocar futuramente
+## Para jogar online, acesse:
+https://ongames.lovable.app
 
 This project was built with [Lovable](https://lovable.dev).
 
@@ -25,5 +26,3 @@ npm i
 npm run dev
 ```
 
-## Para jogar online, acesse:
-ongames.lovable.app
